@@ -6,43 +6,39 @@
   home.homeDirectory = "/home/dbarfa";
 
   home.packages = with pkgs; [
+    # Terminal
     ghostty
-    ripgrep
-    jq
     fzf
-    nnn
     bat
-    htop
-    mpv
     eza
-
-    xclip
+    tree
     file
     which
-    tree
-    neofetch
+
+    # File management
+    nnn
     unzip
 
-    stremio
-    brave
-    firefox
-    obs-studio
-    protonvpn-gui
-    protonvpn-cli_2
-    pavucontrol
+    # Search and filtering
+    ripgrep
+    jq
 
-    nix-output-monitor
+    # System monitoring
+    htop
+    neofetch
     sysstat
     lm_sensors
     pciutils
     usbutils
+
+    # Development tools
     lazygit
-    
+    nix-output-monitor
+
     # LSP Servers
     pyright
     cmake-language-server
     clang
-    #gcc
     vimPlugins.clangd_extensions-nvim
     nil
     rust-analyzer
@@ -53,17 +49,34 @@
     nodePackages.typescript-language-server
     lua-language-server
 
+    # Media
+    mpv
+    stremio
+    obs-studio
 
+    # Browsers
+    brave
+    firefox
+
+    # VPN and network
+    protonvpn-gui
+    protonvpn-cli_2
+    pavucontrol
+    networkmanagerapplet
+
+    # Wayland tools
     waybar
     rofi-wayland
     wl-clipboard
     wl-clip-persist
     cliphist
-    networkmanagerapplet
     xdg-utils
     grim
     slurp
     libnotify
+
+    # X11 tools
+    xclip
   ];
 
   home.sessionVariables = {
