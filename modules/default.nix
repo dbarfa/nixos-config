@@ -1,6 +1,12 @@
 { ... }: {
-  imports = [ (import ../modules/nvim) ] ++ [ (import ../modules/git) ]
-    ++ [ (import ../modules/tmux) ] ++ [ (import ../modules/direnv) ]
-    ++ [ (import ../modules/kitty) ] ++ [ (import ../modules/i3) ]
-    ++ [ (import ../modules/alacritty) ] ++ [ (import ../modules/fish) ];
+  imports = [
+    ../modules/nvim
+    ../modules/git
+    ../modules/tmux
+    ../modules/direnv
+    ../modules/kitty
+    ../modules/i3
+    ../modules/alacritty
+    ../modules/fish
+  ];
 }
