@@ -4,9 +4,6 @@
     userName = "Daniel-George Barfa";
     userEmail = "contact@dbarfa.com";
     extraConfig = { 
-      safe = {
-        directory = "*";
-      };
       diff = {
         algorithm = "histogram";
         colorMoved = "plain";
