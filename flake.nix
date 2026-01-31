@@ -22,25 +22,29 @@
       inherit (self) outputs;
       vars = { user = "dbarfa"; };
 
+      mkSystem = hostConfig: nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs outputs; };
+        modules = [
+          hostConfig
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              extraSpecialArgs = { inherit inputs outputs; };
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              users.${vars.user} = { imports = [ ./user/home.nix ]; };
+            };
+          }
+        ];
+      };
+
     in {
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
 
       nixosConfigurations = {
-        dbarfa = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs outputs; };
-          modules = [
-            ./user/configuration.nix
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                extraSpecialArgs = { inherit inputs outputs; };
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                users.${vars.user} = { imports = [ ./user/home.nix ]; };
-              };
-            }
-          ];
-        };
+        dbarfa = mkSystem ./hosts/desktop;
+        desktop = mkSystem ./hosts/desktop;
+        vmware = mkSystem ./hosts/vmware;
       };
     };
 }
