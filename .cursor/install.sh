@@ -38,4 +38,9 @@ fi
 cd "$REPO_ROOT"
 nix flake check --no-build --accept-flake-config
 
+# 6. Realize the flake formatter so `nix fmt` works offline/instantly (its
+#    binary output is baked into the environment build instead of fetched
+#    from cache.nixos.org on first use).
+nix build --no-link --accept-flake-config ".#formatter.$(nix eval --raw --impure --expr builtins.currentSystem)"
+
 echo "Nix environment ready: $(nix --version)"
