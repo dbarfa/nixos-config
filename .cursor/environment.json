@@ -1,0 +1,5 @@
+{
+  "name": "nixos-config",
+  "user": "ubuntu",
+  "install": "./.cursor/install.sh"
+}
